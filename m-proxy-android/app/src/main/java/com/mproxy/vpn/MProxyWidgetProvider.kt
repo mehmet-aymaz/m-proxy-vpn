@@ -486,15 +486,6 @@ class MProxyWidgetProvider : AppWidgetProvider() {
                 }
             } else {
                 // VPN'i başlat
-                // Wi-Fi kontrolü yap
-                val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
-                val network = connectivityManager.activeNetwork
-                val capabilities = connectivityManager.getNetworkCapabilities(network)
-                if (capabilities != null && capabilities.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) {
-                    android.widget.Toast.makeText(context, "Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.", android.widget.Toast.LENGTH_LONG).show()
-                    return
-                }
-
                 // VLESS linkini al (ProfileStorage'dan veya mproxy_vpn_prefs'ten)
                 var vlessLink = ProfileStorage.getVlessLink(context)
                 if (vlessLink.isEmpty()) {

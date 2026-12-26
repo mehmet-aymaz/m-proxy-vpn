@@ -179,19 +179,7 @@ class MProxyVpnService : VpnService() {
                 ?: getSavedVlessLink()
 
             if (vlessLink != null) {
-                val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
-                val network = connectivityManager.activeNetwork
-                val capabilities = connectivityManager.getNetworkCapabilities(network)
-                if (capabilities != null && capabilities.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) {
-                    Log.e(TAG, "Wi-Fi is active, blocking VPN connection in Service")
-                    try {
-                        startForeground(NOTIFICATION_ID, createNotification("Bağlantı engellendi (Wi-Fi aktif)"))
-                    } catch (_: Throwable) {}
-                    broadcastState(false, "Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.")
-                    safeStopSelf()
-                } else {
-                    startVpn(vlessLink)
-                }
+                startVpn(vlessLink)
             } else {
                 Log.e(TAG, "No VLESS link provided and no saved link found")
                 try {

@@ -52,6 +52,21 @@ class MainActivity : AppCompatActivity() {
     private var pendingVpnLink: String? = null
     private val VPN_REQUEST_CODE = 100
     private var vpnConnected = false
+    private var pendingInstallApk: File? = null
+
+    private val unknownSourcesLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) {
+        val file = pendingInstallApk
+        if (file != null && file.exists()) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()) {
+                pendingInstallApk = null
+                installApk(file)
+            } else {
+                showNotification("Bilinmeyen uygulama yükleme izni verilmedi.", "warn")
+            }
+        }
+    }
 
     private val vpnStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -352,14 +367,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun startVpnWithLink(vlessLink: String) {
         Log.d("MainActivity", "startVpnWithLink starting MProxyVpnService")
-        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
-        val network = connectivityManager.activeNetwork
-        val capabilities = connectivityManager.getNetworkCapabilities(network)
-        if (capabilities != null && capabilities.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) {
-            Toast.makeText(this, "Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.", Toast.LENGTH_LONG).show()
-            webView.evaluateJavascript("window.onVpnError?.('Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.')", null)
-            return
-        }
         val intent = Intent(this, MProxyVpnService::class.java).apply {
             action = MProxyVpnService.ACTION_START
             putExtra(MProxyVpnService.EXTRA_VLESS_LINK, vlessLink)
@@ -427,13 +434,25 @@ class MainActivity : AppCompatActivity() {
                     val assets = json.optJSONArray("assets")
                     var apkUrl: String? = null
                     if (assets != null) {
+                        val supportedAbis = Build.SUPPORTED_ABIS.toList()
+                        var fallbackUrl: String? = null
+                        var universalUrl: String? = null
                         for (i in 0 until assets.length()) {
                             val asset = assets.getJSONObject(i)
-                            val name = asset.optString("name", "")
-                            if (name.endsWith(".apk")) {
-                                apkUrl = asset.optString("browser_download_url", "")
+                            val name = asset.optString("name", "").lowercase()
+                            val url = asset.optString("browser_download_url", "")
+                            if (!name.endsWith(".apk") || url.isEmpty()) continue
+                            if (fallbackUrl == null) fallbackUrl = url
+                            if (name.contains("universal")) {
+                                universalUrl = url
+                            }
+                            if (supportedAbis.any { abi -> name.contains(abi.lowercase()) }) {
+                                apkUrl = url
                                 break
                             }
+                        }
+                        if (apkUrl == null) {
+                            apkUrl = universalUrl ?: fallbackUrl
                         }
                     }
 
@@ -733,6 +752,10 @@ class MainActivity : AppCompatActivity() {
                     outputStream.write(data, 0, count)
                 }
 
+                outputStream.flush()
+                outputStream.close()
+                outputStream = null
+
                 handler.post {
                     progressDialog.dismiss()
                     installApk(tempFile)
@@ -756,12 +779,12 @@ class MainActivity : AppCompatActivity() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             if (!packageManager.canRequestPackageInstalls()) {
+                pendingInstallApk = file
                 val settingsIntent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
                     data = Uri.parse("package:$packageName")
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 }
-                startActivity(settingsIntent)
-                showNotification("Lütfen bilinmeyen uygulamaları yükleme iznini verin ve tekrar deneyin.", "warn")
+                unknownSourcesLauncher.launch(settingsIntent)
+                showNotification("Kurulum için izin verin; geri döndüğünüzde kurulum otomatik başlayacak.", "warn")
                 return
             }
         }

@@ -61,13 +61,6 @@ class AndroidBridge(private val context: Context) {
             }
             return
         }
-        if (netType == "WIFI") {
-            mainHandler.post {
-                android.widget.Toast.makeText(context, "Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.", android.widget.Toast.LENGTH_LONG).show()
-                reportError("Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.")
-            }
-            return
-        }
         mainHandler.post {
             val act = context as? MainActivity
             Log.d("AndroidBridge", "Posting to MainActivity.requestVpnPermission, activity is: $act")
@@ -84,13 +77,6 @@ class AndroidBridge(private val context: Context) {
             mainHandler.post {
                 android.widget.Toast.makeText(context, "İnternet bağlantısı yok!", android.widget.Toast.LENGTH_LONG).show()
                 reportError("İnternet bağlantısı yok!")
-            }
-            return
-        }
-        if (netType == "WIFI") {
-            mainHandler.post {
-                android.widget.Toast.makeText(context, "Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.", android.widget.Toast.LENGTH_LONG).show()
-                reportError("Wi-Fi bağlantısı aktifken VPN başlatılamaz! Lütfen mobil veriye geçin.")
             }
             return
         }

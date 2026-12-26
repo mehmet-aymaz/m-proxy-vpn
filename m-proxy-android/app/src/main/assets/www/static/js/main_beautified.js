@@ -14016,91 +14016,174 @@
       n = e.server,
       r = e.onClick,
       a = e.activeText;
-    const l = n.IconComponent;
+    const l = n.IconComponent,
+      c = n.color || "#25D366";
     return (0, $.jsxs)("div", {
-      className:
-        "relative flex items-center justify-center select-none cursor-pointer",
+      className: "select-none cursor-pointer",
+      style: {
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "224px",
+        height: "224px",
+      },
       onClick: r,
       children: [
-        t &&
-          (0, $.jsxs)($.Fragment, {
-            children: [
-              (0, $.jsx)("div", {
-                className:
-                  "absolute w-56 h-56 rounded-full border border-white/10 animate-ping-slow liquid-glow",
-                style: { borderColor: n.color + "40", "--glow-color": n.color },
-              }),
-              (0, $.jsx)("div", {
-                className:
-                  "absolute w-44 h-44 rounded-full border border-white/20 animate-ping-slower liquid-glow",
-                style: { borderColor: n.color + "60", "--glow-color": n.color },
-              }),
-            ],
-          }),
         (0, $.jsx)("div", {
-          className:
-            "absolute w-40 h-40 rounded-full blur-2xl transition-colors duration-700 pointer-events-none",
           style: {
-            background: t ? n.color + "40" : "rgba(6,182,212,0.15)",
-            willChange: "transform",
-            transform: "translateZ(0)",
-          },
-        }),
-        (0, $.jsx)("div", {
-          className:
-            "absolute w-36 h-36 rounded-full glass-panel transition-all duration-700",
-          style: {
-            borderColor: t ? n.color + "80" : "rgba(255,255,255,0.2)",
-            boxShadow: t
-              ? "0 8px 32px ".concat(
-                  n.color,
-                  "50, inset 0 4px 10px rgba(255,255,255,0.4)",
-                )
-              : "0 8px 32px rgba(0,0,0,0.3), inset 0 2px 10px rgba(255,255,255,0.2)",
+            position: "absolute",
+            width: "224px",
+            height: "224px",
+            borderRadius: "9999px",
+            border: "1px solid " + (t ? c + "2e" : "rgba(255,255,255,0.06)"),
+            boxShadow: t ? "0 0 32px " + c + "18" : "none",
+            pointerEvents: "none",
+            transition: "all 0.7s ease",
           },
         }),
         (0, $.jsxs)("div", {
-          className:
-            "relative w-32 h-32 rounded-full flex items-center justify-center transition-all duration-500 hover:scale-105 active:scale-95 glass-panel overflow-hidden",
           style: {
-            background: t
-              ? "radial-gradient(circle at 35% 35%, ".concat(
-                  n.color,
-                  "55, transparent 80%)",
-                )
-              : "radial-gradient(circle at 35% 35%, rgba(255,255,255,0.15), transparent 80%)",
-            borderColor: t ? n.color : "rgba(255,255,255,0.4)",
+            position: "absolute",
+            width: "188px",
+            height: "188px",
+            borderRadius: "9999px",
+            border: "1.5px solid " + (t ? c + "85" : "rgba(255,255,255,0.16)"),
+            boxShadow: t ? "0 0 18px " + c + "30" : "none",
+            animation: t ? "orbit-spin 6s linear infinite" : "orbit-spin 18s linear infinite",
+            pointerEvents: "none",
+            transition: "border-color 0.7s ease, box-shadow 0.7s ease",
           },
           children: [
             (0, $.jsx)("div", {
-              className:
-                "absolute top-1 left-2 w-20 h-10 bg-white/10 rounded-full blur-sm -rotate-12 pointer-events-none",
+              style: {
+                position: "absolute",
+                top: "-5px",
+                left: "50%",
+                marginLeft: "-5px",
+                width: "10px",
+                height: "10px",
+                borderRadius: "9999px",
+                backgroundColor: t ? "#ffffff" : c,
+                opacity: t ? 1 : 0.45,
+                boxShadow: t
+                  ? "0 0 12px 3px " + c + ", 0 0 22px 6px " + c + "90"
+                  : "0 0 8px 1px " + c + "60",
+                transition: "all 0.5s ease",
+              },
+            }),
+          ],
+        }),
+        (0, $.jsx)("div", {
+          style: {
+            position: "absolute",
+            width: "172px",
+            height: "172px",
+            borderRadius: "9999px",
+            filter: "blur(28px)",
+            background: t ? c + "45" : c + "14",
+            pointerEvents: "none",
+            willChange: "transform",
+            transform: "translateZ(0)",
+            transition: "all 0.7s ease",
+          },
+        }),
+        (0, $.jsxs)("div", {
+          className: "transition-all duration-500 hover:scale-105 active:scale-95",
+          style: {
+            position: "relative",
+            width: "152px",
+            height: "152px",
+            borderRadius: "9999px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            overflow: "hidden",
+            background: t
+              ? "radial-gradient(circle at 35% 28%, rgba(255,255,255,0.28) 0%, " +
+                c +
+                "55 38%, rgba(4,12,10,0.88) 78%, " +
+                c +
+                "65 100%)"
+              : "radial-gradient(circle at 35% 28%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 45%, rgba(8,12,18,0.92) 85%)",
+            border: "1.5px solid " + (t ? c + "aa" : "rgba(255,255,255,0.25)"),
+            boxShadow: t
+              ? "0 0 38px " +
+                c +
+                "50, inset 0 6px 18px rgba(255,255,255,0.38), inset 0 -10px 24px " +
+                c +
+                "55"
+              : "0 10px 30px rgba(0,0,0,0.55), inset 0 4px 14px rgba(255,255,255,0.18)",
+          },
+          children: [
+            (0, $.jsx)("div", {
+              style: {
+                position: "absolute",
+                top: "-10px",
+                left: "16px",
+                width: "112px",
+                height: "54px",
+                borderRadius: "9999px",
+                filter: "blur(10px)",
+                transform: "rotate(-12deg)",
+                pointerEvents: "none",
+                background:
+                  "linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0) 100%)",
+              },
             }),
             t
               ? (0, $.jsxs)("div", {
-                  className:
-                    "flex flex-col items-center gap-1 z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]",
+                  style: {
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "8px",
+                    zIndex: 10,
+                    filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.6))",
+                  },
                   children: [
-                    (0, $.jsx)(l, { size: 42 }),
-                    (0, $.jsx)("span", {
-                      className:
-                        "text-[10px] font-black tracking-widest text-white",
+                    (0, $.jsx)("div", {
                       style: {
-                        textShadow: "0 0 10px ".concat(
-                          n.color,
-                          ", 0 2px 5px rgba(0,0,0,0.8)",
-                        ),
+                        borderRadius: "16px",
+                        overflow: "hidden",
+                        boxShadow: "0 6px 20px " + c + "66",
+                        display: "flex",
+                      },
+                      children: (0, $.jsx)(l, { size: 54 }),
+                    }),
+                    (0, $.jsx)("span", {
+                      style: {
+                        fontSize: "12px",
+                        fontWeight: 900,
+                        letterSpacing: "0.18em",
+                        color: "#ffffff",
+                        textTransform: "uppercase",
+                        textShadow: "0 0 12px " + c + ", 0 2px 5px rgba(0,0,0,0.8)",
                       },
                       children: a,
                     }),
                   ],
                 })
               : (0, $.jsx)("div", {
-                  className:
-                    "flex flex-col items-center gap-1 text-white z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]",
-                  children: (0, $.jsx)(N, {
-                    size: 44,
-                    className: "text-white/90 -rotate-45",
+                  style: {
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "4px",
+                    color: "#ffffff",
+                    zIndex: 10,
+                    filter: "grayscale(0.35) opacity(0.85) drop-shadow(0 2px 4px rgba(0,0,0,0.5))",
+                    transition: "filter 0.5s ease",
+                  },
+                  children: (0, $.jsx)("div", {
+                    style: {
+                      borderRadius: "16px",
+                      overflow: "hidden",
+                      display: "flex",
+                    },
+                    children: (0, $.jsx)(l, {
+                      size: 54,
+                    }),
                   }),
                 }),
           ],
@@ -14114,34 +14197,61 @@
       r = e.value,
       a = e.accent,
       o = e.onClick,
-      s = e.fade;
+      s = e.fade,
+      c = e.iconColor;
     return (0, $.jsx)("div", {
       onClick: o,
-      className:
-        "glass-panel rounded-xl p-3 flex flex-col gap-1 h-[60px] justify-center " + (o ? "cursor-pointer active:scale-[0.97] transition-all duration-200" : ""),
+      className: o ? "cursor-pointer active:scale-[0.97] transition-transform duration-200" : "",
+      style: {
+        borderRadius: "16px",
+        padding: "10px 14px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "4px",
+        height: "64px",
+        justifyContent: "center",
+        background: "rgba(11, 16, 24, 0.85)",
+        border: "1px solid rgba(255,255,255,0.08)",
+        boxShadow: "0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
+      },
       children: (0, $.jsxs)("div", {
-        style: { opacity: s ? 0 : 1, transition: "opacity 0.1s ease-in-out" },
-        className: "flex flex-col gap-1 w-full justify-center",
+        style: {
+          opacity: s ? 0 : 1,
+          transition: "opacity 0.1s ease-in-out",
+          display: "flex",
+          flexDirection: "column",
+          gap: "4px",
+          width: "100%",
+          justifyContent: "center",
+        },
         children: [
           (0, $.jsxs)("div", {
-            className: "flex items-center gap-1.5 drop-shadow-md",
+            style: { display: "flex", alignItems: "center", gap: "6px" },
             children: [
               (0, $.jsx)(t, {
                 size: 13,
-                className: "text-cyan-300 flex-shrink-0",
+                className: "flex-shrink-0",
+                style: { color: c || "#38bdf8" },
               }),
               (0, $.jsx)("span", {
-                className:
-                  "text-[10px] text-white/70 tracking-wider font-bold truncate",
+                className: "truncate",
+                style: {
+                  fontSize: "9.5px",
+                  color: "rgba(255,255,255,0.55)",
+                  letterSpacing: "0.06em",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                },
                 children: n,
               }),
             ],
           }),
           (0, $.jsx)("span", {
-            className:
-              "text-[13px] font-extrabold truncate drop-shadow-md ".concat(
-                a || "text-white",
-              ),
+            className: "truncate ".concat(a || "text-white"),
+            style: {
+              fontSize: "13.5px",
+              fontWeight: 800,
+            },
             children: r,
           }),
         ],
@@ -14177,11 +14287,11 @@
       r = e % 60;
     return t > 0
       ? ""
-          .concat(t.toString().padStart(2, "0"), ":")
-          .concat(n.toString().padStart(2, "0"), ":")
+          .concat(t.toString().padStart(2, "0"), " : ")
+          .concat(n.toString().padStart(2, "0"), " : ")
           .concat(r.toString().padStart(2, "0"))
       : ""
-          .concat(n.toString().padStart(2, "0"), ":")
+          .concat(n.toString().padStart(2, "0"), " : ")
           .concat(r.toString().padStart(2, "0"));
   };
   function ce(e) {
@@ -15089,748 +15199,294 @@
       },
       _n = [
         { id: "logs", icon: E, label: a.logs },
-        { id: "refresh", icon: C, label: a.refresh },
         { id: "home", icon: j, label: a.home },
-        { id: "speed", icon: z, label: a.speed },
         { id: "extras", icon: P, label: a.extras },
       ],
-      Ln = () =>
-        (0, $.jsxs)("div", {
-          className:
-            "flex flex-col items-center justify-start gap-1.5 flex-1 min-h-0 w-full px-4 pb-2 relative z-10 pt-1 overflow-y-auto",
+      Ln = () => {
+        const activeColor = (null === m || void 0 === m ? void 0 : m.color) || "#25D366";
+        return (0, $.jsxs)(
+          "div",
+          {
+            className:
+              "flex flex-col items-center justify-between flex-1 min-h-0 w-full px-4 pb-2 relative z-10 pt-1 overflow-y-auto",
           children: [
             (0, $.jsxs)("div", {
               className: "flex flex-col items-center gap-0.5 flex-shrink-0",
               children: [
                 (0, $.jsx)("span", {
                   className:
-                    "text-[9px] text-white/60 tracking-[0.3em] font-bold drop-shadow-md",
+                    "text-[9.5px] text-white/60 tracking-[0.28em] font-bold drop-shadow-md uppercase",
                   children: l(a.uptime),
                 }),
                 (0, $.jsx)("span", {
                   className:
-                    "font-mono text-3xl font-extrabold tracking-wider transition-colors duration-500 text-white",
+                    "transition-colors duration-500 text-white",
                   style: {
+                    fontSize: "32px",
+                    lineHeight: 1.15,
+                    fontWeight: 700,
+                    letterSpacing: "0.06em",
+                    fontVariantNumeric: "tabular-nums",
                     textShadow: pe
-                      ? "0 0 25px ".concat(
-                          (null === m || void 0 === m ? void 0 : m.color) ||
-                            "#06b6d4",
-                          ", 0 2px 4px rgba(0,0,0,0.5)",
-                        )
+                      ? "0 0 22px " + activeColor + "90, 0 2px 4px rgba(0,0,0,0.5)"
                       : "0 2px 4px rgba(0,0,0,0.5)",
                   },
                   children: ue(ve),
                 }),
               ],
             }),
-            !pe &&
-              m &&
-              (0, $.jsxs)("button", {
-                onClick: () => Se(!0),
-                className:
-                  "glass-panel flex flex-shrink-0 items-center gap-3 rounded-2xl px-4 py-2 w-full max-w-xs transition-all duration-300 hover:brightness-110 active:scale-[0.98] group",
-                children: [
-                  (0, $.jsx)(m.IconComponent, { size: 24 }),
-                  (0, $.jsx)("span", {
-                    className:
-                      "text-white text-[11px] font-black flex-1 text-left tracking-wide drop-shadow-md group-hover:text-cyan-100 transition-colors",
-                    children: l(m.shortName + " SERVER"),
-                  }),
-                  (0, $.jsxs)("div", {
-                    className: "flex items-center gap-1.5",
-                    children: [
-                      (0, $.jsx)("span", {
-                        className: "text-[10px] font-extrabold drop-shadow-md",
-                        style: { color: m.color },
-                        children:
-                          void 0 !== pt[m.port]
-                            ? "string" === typeof pt[m.port]
-                              ? pt[m.port]
-                              : "".concat(pt[m.port], "ms")
-                            : "...",
-                      }),
-                      (0, $.jsx)(T, { size: 14, className: "text-white/50" }),
-                    ],
-                  }),
-                ],
-              }),
             (0, $.jsx)("div", {
-              className: "flex-shrink-0 my-0.5",
+              className: "flex-shrink-0 flex items-center justify-center my-auto py-2",
               children: (0, $.jsx)(oe, {
                 connected: pe,
-                server: m || { color: "#06b6d4", IconComponent: N },
-                onClick: Tn,
+                server: m || { color: activeColor, IconComponent: N },
+                onClick: Ue ? undefined : Tn,
                 activeText: l(a.activeState),
               }),
             }),
-            pe &&
-              Dt &&
-              (0, $.jsxs)("div", {
-                className:
-                  "w-full max-w-xs glass-panel rounded-xl p-2 flex flex-col gap-1 border-cyan-500/30 bg-cyan-500/10 animate-fade-in flex-shrink-0",
-                children: [
-                  (0, $.jsxs)("div", {
+            (0, $.jsxs)("div", {
+              className: "flex flex-col items-center gap-2.5 w-full max-w-xs flex-shrink-0",
+              children: [
+                !pe &&
+                  m &&
+                  (0, $.jsxs)("button", {
+                    onClick: () => Se(!0),
                     className:
-                      "flex items-center justify-between border-b border-white/10 pb-1",
+                      "flex flex-shrink-0 items-center w-full transition-transform duration-200 hover:brightness-110 active:scale-[0.98] group",
+                    style: {
+                      borderRadius: "9999px",
+                      padding: "10px 16px",
+                      gap: "10px",
+                      background: "rgba(13, 18, 25, 0.88)",
+                      border: "1px solid rgba(255,255,255,0.09)",
+                      boxShadow: "0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07)",
+                    },
                     children: [
-                      (0, $.jsxs)("div", {
-                        className: "flex items-center gap-1.5",
-                        children: [
-                          (0, $.jsx)(_, {
-                            size: 14,
-                            className: "text-cyan-300 drop-shadow-md",
-                          }),
-                          (0, $.jsx)("span", {
-                            className:
-                              "text-[10px] text-cyan-100 font-black tracking-wider drop-shadow-md",
-                            children: l(a.hotspotHomeTitle),
-                          }),
-                        ],
+                      (0, $.jsx)(k, {
+                        size: 16,
+                        className: "flex-shrink-0 transition-colors duration-300",
+                        style: { color: activeColor },
+                      }),
+                      (0, $.jsx)("span", {
+                        className:
+                          "text-white text-[11px] font-black flex-1 text-left tracking-wider drop-shadow-md transition-colors",
+                        children: l(m.shortName + " SERVER"),
                       }),
                       (0, $.jsxs)("div", {
-                        className: "flex items-center gap-1",
+                        className: "flex items-center gap-2",
                         children: [
-                          (0, $.jsxs)("span", {
-                            className: "relative flex h-2 w-2",
+                          (0, $.jsx)("span", {
+                            className: "text-[11px] font-extrabold drop-shadow-md transition-colors duration-300",
+                            style: { color: activeColor },
+                            children:
+                              void 0 !== pt[m.port]
+                                ? "string" === typeof pt[m.port]
+                                  ? pt[m.port]
+                                  : "".concat(pt[m.port], "ms")
+                                : "...",
+                          }),
+                          (0, $.jsx)(T, { size: 14, className: "text-white/60" }),
+                        ],
+                      }),
+                    ],
+                  }),
+                pe &&
+                  Dt &&
+                  (0, $.jsxs)("div", {
+                    className:
+                      "w-full glass-panel rounded-xl p-2 flex flex-col gap-1 border-cyan-500/30 bg-cyan-500/10 animate-fade-in flex-shrink-0",
+                    children: [
+                      (0, $.jsxs)("div", {
+                        className:
+                          "flex items-center justify-between border-b border-white/10 pb-1",
+                        children: [
+                          (0, $.jsxs)("div", {
+                            className: "flex items-center gap-1.5",
                             children: [
-                              Yt > 0 &&
-                                (0, $.jsx)("span", {
-                                  className:
-                                    "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75",
-                                }),
+                              (0, $.jsx)(_, {
+                                size: 14,
+                                className: "text-cyan-300 drop-shadow-md",
+                              }),
                               (0, $.jsx)("span", {
                                 className:
-                                  "relative inline-flex rounded-full h-2 w-2 ".concat(
-                                    Yt > 0 ? "bg-emerald-500" : "bg-white/20",
-                                  ),
+                                  "text-[10px] text-cyan-100 font-black tracking-wider drop-shadow-md",
+                                children: l(a.hotspotHomeTitle),
                               }),
                             ],
                           }),
-                          (0, $.jsx)("span", {
-                            className: "text-[9px] font-black ".concat(
-                              Yt > 0 ? "text-emerald-300" : "text-white/40",
-                            ),
-                            children: "tr" === t ? "".concat(Yt, " Cihaz | ").concat(hotspotTraffic) : "".concat(Yt, " Clients | ").concat(hotspotTraffic),
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                  (0, $.jsxs)("div", {
-                    className:
-                      "grid grid-cols-3 gap-2 text-[10px] text-cyan-50 font-mono",
-                    children: [
-                      (0, $.jsxs)("div", {
-                        className: "flex flex-col overflow-hidden",
-                        children: [
-                          (0, $.jsx)("span", {
-                            className:
-                              "text-[7.5px] text-cyan-300/60 font-sans font-bold",
-                            children: l(a.hotspotSsid),
-                          }),
-                          (0, $.jsx)("span", {
-                            className: "truncate font-bold tracking-wide",
-                            children: Vt,
-                          }),
-                        ],
-                      }),
-                      (0, $.jsxs)("div", {
-                        className: "flex flex-col overflow-hidden",
-                        children: [
-                          (0, $.jsx)("span", {
-                            className:
-                              "text-[7.5px] text-cyan-300/60 font-sans font-bold",
-                            children: l(a.hotspotPass),
-                          }),
-                          (0, $.jsx)("span", {
-                            className: "truncate font-bold tracking-wide",
-                            children: qt,
-                          }),
-                        ],
-                      }),
-                      (0, $.jsxs)("div", {
-                        className: "flex flex-col overflow-hidden",
-                        children: [
-                          (0, $.jsx)("span", {
-                            className:
-                              "text-[7.5px] text-cyan-300/60 font-sans font-bold",
-                            children: "PROXY IP:PORT",
-                          }),
-                          (0, $.jsxs)("span", {
-                            className: "truncate font-bold tracking-wide",
-                            children: [Zt, ":10808"],
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            pe &&
-              (0, $.jsxs)("div", {
-                className:
-                  "w-full max-w-xs glass-panel rounded-xl p-2 flex flex-col gap-1 flex-shrink-0",
-                children: [
-                  (0, $.jsxs)("div", {
-                    className:
-                      "flex justify-between items-center text-[9px] text-white/70 font-bold tracking-wider drop-shadow-md",
-                    children: [
-                      (0, $.jsx)("span", {
-                        children:
-                          "tr" === t ? "CANLI TRAF\u0130K" : "LIVE TRAFFIC",
-                      }),
-                      (0, $.jsxs)("span", {
-                        style: {
-                          color:
-                            (null === m || void 0 === m ? void 0 : m.color) ||
-                            "#06b6d4",
-                        },
-                        children: [Ye, " KB/s"],
-                      }),
-                    ],
-                  }),
-                  (0, $.jsx)("div", {
-                    className: "h-6 flex items-end gap-1 px-1",
-                    children: qe.map((e, t) =>
-                      (0, $.jsx)(
-                        "div",
-                        {
-                          className:
-                            "flex-1 rounded-t transition-all duration-500",
-                          style: {
-                            height: "".concat(Math.max(15, e), "%"),
-                            background: "linear-gradient(to top, "
-                              .concat(
-                                (null === m || void 0 === m
-                                  ? void 0
-                                  : m.color) || "#06b6d4",
-                                "30, ",
-                              )
-                              .concat(
-                                (null === m || void 0 === m
-                                  ? void 0
-                                  : m.color) || "#06b6d4",
-                                ")",
-                              ),
-                            opacity: 0.4 + (t / 10) * 0.6,
-                          },
-                        },
-                        t,
-                      ),
-                    ),
-                  }),
-                ],
-              }),
-            (0, $.jsxs)("button", {
-              onClick: Tn,
-              disabled: Ue,
-              className:
-                "w-full max-w-xs py-2.5 rounded-xl font-black text-xs tracking-wider transition-all duration-500 active:scale-[0.97] disabled:opacity-60 relative overflow-hidden glass-panel group flex-shrink-0",
-              style: pe
-                ? {
-                    background: "linear-gradient(135deg, "
-                      .concat(
-                        (null === m || void 0 === m ? void 0 : m.color) ||
-                          "#ef4444",
-                        "40, ",
-                      )
-                      .concat(
-                        (null === m || void 0 === m ? void 0 : m.color) ||
-                          "#ef4444",
-                        "80)",
-                      ),
-                    boxShadow: "0 8px 32px ".concat(
-                      (null === m || void 0 === m ? void 0 : m.color) ||
-                        "#ef4444",
-                      "50",
-                    ),
-                  }
-                : {
-                    background:
-                      "linear-gradient(135deg, rgba(99,102,241,0.2), rgba(168,85,247,0.4))",
-                    boxShadow: "0 8px 32px rgba(99,102,241,0.3)",
-                  },
-              children: [
-                (0, $.jsx)("div", {
-                  className:
-                    "absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50",
-                }),
-                !pe &&
-                  !Ue &&
-                  (0, $.jsx)("div", {
-                    className:
-                      "absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-shimmer pointer-events-none",
-                  }),
-                (0, $.jsx)("span", {
-                  className:
-                    "relative z-10 flex items-center justify-center gap-2 text-white font-black drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]",
-                  children: Ue
-                    ? (0, $.jsxs)($.Fragment, {
-                        children: [
-                          (0, $.jsx)(se, {}),
-                          l(pe ? a.disconnecting : a.connecting),
-                        ],
-                      })
-                    : l(pe ? a.tunnelStop : a.tunnelStart),
-                }),
-              ],
-            }),
-            !b &&
-              (0, $.jsxs)("button", {
-                onClick: () => Ce(!0),
-                className:
-                  "text-[10px] text-amber-300 font-extrabold tracking-wider hover:underline flex items-center gap-1 animate-pulse drop-shadow-[0_0_5px_rgba(251,191,36,0.5)] flex-shrink-0",
-                children: [
-                  (0, $.jsx)(S, { size: 12 }),
-                  " ",
-                  l(a.enterUuidWarning),
-                ],
-              }),
-            (0, $.jsxs)("div", {
-              className:
-                "grid grid-cols-2 gap-2 w-full max-w-xs mt-0.5 flex-shrink-0",
-              children: [
-                (0, $.jsx)(ie, {
-                  icon: k,
-                  label: l(a.statIp),
-                  value: at,
-                  accent: "text-cyan-300",
-                }),
-                (0, $.jsx)(ie, {
-                  icon: L,
-                  label: l(a.statNetwork),
-                  value:
-                    "WIFI" === it
-                      ? "KABLOSUZ (WI-FI)"
-                      : "CELLULAR_5G" === it
-                        ? "H\xdcCRESEL (5G)"
-                        : "CELLULAR_LTE" === it
-                          ? "H\xdcCRESEL (LTE)"
-                          : "CELLULAR_3G" === it
-                            ? "H\xdcCRESEL (3G)"
-                            : "CELLULAR_2G" === it
-                              ? "H\xdcCRESEL (2G)"
-                              : "CELLULAR" === it
-                                ? "H\xdcCRESEL"
-                                : it || "---",
-                  accent: "text-purple-300",
-                }),
-                (0, $.jsx)(ie, {
-                  icon: A,
-                  label: showMonthly ? l(a.statMonthlyTraffic) : l(a.statTraffic),
-                  value: showMonthly ? (Ze.monthlyUsedFormatted || "0 B") : Ze.usedFormatted,
-                  accent: "text-emerald-300",
-                  onClick: handleTrafficToggle,
-                  fade: trafficFade,
-                }),
-                (0, $.jsx)(ie, {
-                  icon: I,
-                  label: l(a.statUser),
-                  value: tt && "---" !== tt ? tt : Ze.remark || "---",
-                  accent: "text-purple-300",
-                }),
-                (0, $.jsx)(ie, {
-                  icon: z,
-                  label: l(a.statRemaining),
-                  value: Pn,
-                  accent:
-                    "active" === Ze.expiryStatus
-                      ? "text-cyan-300"
-                      : "expired" === Ze.expiryStatus
-                        ? "text-red-300"
-                        : "text-amber-300",
-                }),
-                (0, $.jsx)(ie, {
-                  icon: G,
-                  label: l(a.statVersion),
-                  value: "v".concat(ce("getAppVersion") || "1.2.2"),
-                  accent: "text-cyan-300",
-                  onClick: () => {
-                    ce("checkUpdatesManually");
-                  },
-                }),
-              ],
-            }),
-            !gt &&
-              pe &&
-              (0, $.jsxs)("div", {
-                className:
-                  "w-full max-w-xs glass-panel rounded-xl p-2 flex items-center justify-between gap-2 border-amber-500/30 bg-amber-500/10 flex-shrink-0",
-                children: [
-                  (0, $.jsxs)("button", {
-                    onClick: () => {
-                      ce("openBatteryOptimization");
-                    },
-                    className: "flex items-center gap-2 flex-grow text-left active:scale-[0.98] transition-transform",
-                    children: [
-                      (0, $.jsx)(O, { size: 14, className: "text-amber-300 flex-shrink-0" }),
-                      (0, $.jsx)("span", {
-                        className: "text-[10px] text-amber-200 font-bold",
-                        children: a.extrasBatteryDesc,
-                      }),
-                    ],
-                  }),
-                  (0, $.jsx)("button", {
-                    onClick: () => {
-                      localStorage.setItem("battery_warning_dismissed", "true");
-                      yt(!0);
-                    },
-                    className: "text-amber-300/60 hover:text-amber-300 p-1 flex-shrink-0 active:scale-[0.9] transition-transform",
-                    children: (0, $.jsx)(H, { size: 14 }),
-                  }),
-                ],
-              }),
-          ],
-        }),
-      An = () => {
-        const TICK_VALUES = [0, 1, 2, 5, 10, 25, 50, 75, 100];
-        const speedToPercent = (speed) => {
-          if (speed <= 0) return 0;
-          if (speed >= 100) return 1;
-          let idx = 0;
-          for (let i = 0; i < TICK_VALUES.length - 1; i++) {
-            if (speed >= TICK_VALUES[i] && speed <= TICK_VALUES[i+1]) {
-              idx = i;
-              break;
-            }
-          }
-          const baseP = idx / 8;
-          const nextP = (idx + 1) / 8;
-          const speedRange = TICK_VALUES[idx+1] - TICK_VALUES[idx];
-          const speedPct = (speed - TICK_VALUES[idx]) / speedRange;
-          return baseP + speedPct * (nextP - baseP);
-        };
-        const getCoordinate = (cx, cy, r, angleInDegrees) => {
-          const angleInRadians = (angleInDegrees * Math.PI) / 180;
-          return {
-            x: cx + r * Math.cos(angleInRadians),
-            y: cy + r * Math.sin(angleInRadians)
-          };
-        };
-        const solveArcPath = (cx, cy, r, startAngle, endAngle) => {
-          const start = getCoordinate(cx, cy, r, startAngle);
-          const end = getCoordinate(cx, cy, r, endAngle);
-          const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
-          return "M ".concat(start.x, " ").concat(start.y, " A ").concat(r, " ").concat(r, " 0 ").concat(largeArcFlag, " 1 ").concat(end.x, " ").concat(end.y);
-        };
-
-        const isUpload = window.speedTestPhase === "upload" || (vt && zt > 0);
-        const currentSpeed = vt ? It : (isUpload ? zt : Et);
-        const percent = speedToPercent(currentSpeed);
-        const startAngle = 135;
-        const sweepAngle = 270;
-        const currentAngle = startAngle + percent * sweepAngle;
-        const speedDisplayVal = currentSpeed.toFixed(1);
-
-        const startSpeedTest = async () => {
-          if (vt) return;
-          (xt(!0), St(!1), Lt(0), Ct(0), Pt(0), Ot(0));
-          window.speedTestPhase = "ping";
-          try {
-            // Warm-up request to resolve DNS and establish TLS handshake in the background
-            await fetch("https://speed.cloudflare.com/cdn-cgi/trace", { cache: "no-store" }).catch(() => {});
-            
-            // Actual latency measurement using already-warmed connection
-            const e = Date.now();
-            await fetch("https://speed.cloudflare.com/cdn-cgi/trace", { cache: "no-store" });
-            const t = Date.now() - e;
-            Lt(t);
-          } catch (r) {
-            Lt(999);
-          }
-
-          window.speedTestPhase = "download";
-          const t = new Promise((e) => {
-            const t = "onSpeedDown",
-              n = window;
-            ((n[t] = (r, a) => {
-              const l = +r.toFixed(1);
-              (Ct(l),
-                Ot(r),
-                (a <= 0 || r < 0) && (Ot(0), delete n[t], e(l)));
-            }),
-              ce(
-                "downloadSpeedTest",
-                "".concat(J, "/speedtest?size=104857600"),
-                t
-              ),
-              setTimeout(() => {
-                n[t] && (delete n[t], Ot(0), e(0));
-              }, 2e4));
-          });
-          await t;
-          window.speedTestPhase = "upload";
-          const n = new Promise((e) => {
-            const t = "onSpeedUp",
-              n = window;
-            ((n[t] = (r, a) => {
-              const l = +r.toFixed(1);
-              (Pt(l),
-                Ot(r),
-                (a <= 0 || r < 0) && (Ot(0), delete n[t], e(l)));
-            }),
-              ce("uploadSpeedTest", "".concat(J, "/upload"), t),
-              setTimeout(() => {
-                n[t] && (delete n[t], Ot(0), e(0));
-              }, 2e4));
-          });
-          (await n, window.speedTestPhase = "done", xt(!1), St(!0));
-        };
-
-        const idleStartText = "tr" === t ? "BAŞLAT" : "START";
-        const idleStartSub = "tr" === t ? "Testi başlatmak için dokunun" : "Tap to start speed test";
-
-        return (0, $.jsxs)("div", {
-          className: "px-4 pb-4 flex-1 min-h-0 w-full flex flex-col items-center justify-center gap-6 animate-fade-in relative z-10",
-          children: [
-            (0, $.jsx)("div", {
-              className: "flex flex-col items-center justify-center mb-1 flex-shrink-0 w-full min-h-[50px]"
-            }),
-            (0, $.jsxs)("div", {
-              onClick: !vt ? startSpeedTest : null,
-              style: { outline: "none", WebkitTapHighlightColor: "transparent" },
-              className: "relative w-52 h-52 flex flex-col items-center justify-center mb-1 mt-0 flex-shrink-0 " + (!vt ? "cursor-pointer active:scale-[0.97] transition-all duration-300" : ""),
-              children: [
-                (0, $.jsxs)("svg", {
-                  width: "208",
-                  height: "208",
-                  viewBox: "0 0 200 200",
-                  className: "drop-shadow-[0_8px_16px_rgba(0,0,0,0.4)]",
-                  children: [
-                    (0, $.jsxs)("defs", {
-                      children: [
-                        (0, $.jsxs)("linearGradient", {
-                          id: "downloadGrad",
-                          x1: "0%",
-                          y1: "100%",
-                          x2: "100%",
-                          y2: "0%",
-                          children: [
-                            (0, $.jsx)("stop", { offset: "0%", stopColor: "#06b6d4" }),
-                            (0, $.jsx)("stop", { offset: "50%", stopColor: "#10b981" }),
-                            (0, $.jsx)("stop", { offset: "100%", stopColor: "#34d399" })
-                          ]
-                        }),
-                        (0, $.jsxs)("linearGradient", {
-                          id: "uploadGrad",
-                          x1: "0%",
-                          y1: "100%",
-                          x2: "100%",
-                          y2: "0%",
-                          children: [
-                            (0, $.jsx)("stop", { offset: "0%", stopColor: "#3b82f6" }),
-                            (0, $.jsx)("stop", { offset: "50%", stopColor: "#8b5cf6" }),
-                            (0, $.jsx)("stop", { offset: "100%", stopColor: "#ec4899" })
-                          ]
-                        }),
-                        (0, $.jsxs)("linearGradient", {
-                          id: "needleGrad",
-                          x1: "0%",
-                          y1: "100%",
-                          x2: "0%",
-                          y2: "0%",
-                          children: [
-                            (0, $.jsx)("stop", { offset: "0%", stopColor: "rgba(255,255,255,0.05)" }),
-                            (0, $.jsx)("stop", { offset: "100%", stopColor: "rgba(255,255,255,0.9)" })
-                          ]
-                        })
-                      ]
-                    }),
-                    vt
-                      ? (0, $.jsxs)($.Fragment, {
-                          children: [
-                            (0, $.jsx)("path", {
-                              d: solveArcPath(100, 100, 75, 135, 405),
-                              fill: "none",
-                              stroke: "rgba(255, 255, 255, 0.08)",
-                              strokeWidth: "8",
-                              strokeLinecap: "round"
-                            }),
-                            percent > 0 && (0, $.jsx)("path", {
-                              d: solveArcPath(100, 100, 75, 135, currentAngle),
-                              fill: "none",
-                              stroke: isUpload ? "url(#uploadGrad)" : "url(#downloadGrad)",
-                              strokeWidth: "8",
-                              strokeLinecap: "round"
-                            }),
-                            TICK_VALUES.map((val, idx) => {
-                              const angle = startAngle + (idx / 8) * sweepAngle;
-                              const dotCoord = getCoordinate(100, 100, 64, angle);
-                              const textCoord = getCoordinate(100, 100, 48, angle);
-                              return (0, $.jsxs)("g", {
+                          (0, $.jsxs)("div", {
+                            className: "flex items-center gap-1",
+                            children: [
+                              (0, $.jsxs)("span", {
+                                className: "relative flex h-2 w-2",
                                 children: [
-                                  (0, $.jsx)("circle", {
-                                    cx: dotCoord.x,
-                                    cy: dotCoord.y,
-                                    r: "1.5",
-                                    fill: "rgba(255, 255, 255, 0.4)"
+                                  Yt > 0 &&
+                                    (0, $.jsx)("span", {
+                                      className:
+                                        "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75",
+                                    }),
+                                  (0, $.jsx)("span", {
+                                    className:
+                                      "relative inline-flex rounded-full h-2 w-2 ".concat(
+                                        Yt > 0 ? "bg-emerald-500" : "bg-white/20",
+                                      ),
                                   }),
-                                  (0, $.jsx)("text", {
-                                    x: textCoord.x,
-                                    y: textCoord.y,
-                                    fill: "rgba(255, 255, 255, 0.6)",
-                                    fontSize: "7.5",
-                                    fontWeight: "800",
-                                    textAnchor: "middle",
-                                    dominantBaseline: "central",
-                                    children: val
-                                  })
-                                ]
-                              }, idx);
-                            }),
-                            (0, $.jsx)("g", {
-                              transform: "rotate(".concat(currentAngle - 270, ", 100, 100)"),
-                              children: (0, $.jsx)("polygon", {
-                                points: "100,28 102.5,76 97.5,76",
-                                fill: "url(#needleGrad)"
-                              })
-                            }),
-                            (0, $.jsx)("circle", {
-                              cx: "100",
-                              cy: "100",
-                              r: "17",
-                              fill: "white",
-                              stroke: isUpload ? "#8b5cf6" : "#10b981",
-                              strokeWidth: "2.5",
-                              className: "shadow-md"
-                            }),
-                            isUpload
-                              ? (0, $.jsx)("path", {
-                                  d: "M 100,109 L 100,91 M 94.5,97 L 100,91 L 105.5,97",
-                                  stroke: "#8b5cf6",
-                                  strokeWidth: "2.5",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round",
-                                  fill: "none"
-                                })
-                              : (0, $.jsx)("path", {
-                                  d: "M 100,91 L 100,109 M 105.5,103 L 100,109 L 94.5,103",
-                                  stroke: "#10b981",
-                                  strokeWidth: "2.5",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round",
-                                  fill: "none"
-                                }),
-                            (0, $.jsx)("text", {
-                              x: "100",
-                              y: "148",
-                              fill: "white",
-                              fontSize: "20",
-                              fontWeight: "900",
-                              textAnchor: "middle",
-                              dominantBaseline: "central",
-                              children: speedDisplayVal
-                            }),
-                            (0, $.jsx)("text", {
-                              x: "100",
-                              y: "163",
-                              fill: "rgba(255, 255, 255, 0.5)",
-                              fontSize: "8",
-                              fontWeight: "800",
-                              textAnchor: "middle",
-                              dominantBaseline: "central",
-                              children: "Mbps"
-                            })
-                          ]
-                        })
-                      : (0, $.jsxs)($.Fragment, {
-                          children: [
-                            (0, $.jsx)("circle", {
-                              cx: "100",
-                              cy: "100",
-                              r: "75",
-                              fill: "none",
-                              stroke: "rgba(6, 182, 212, 0.05)",
-                              strokeWidth: "1"
-                            }),
-                            (0, $.jsx)("circle", {
-                              cx: "100",
-                              cy: "100",
-                              r: "65",
-                              fill: "none",
-                              stroke: "rgba(6, 182, 212, 0.1)",
-                              strokeWidth: "1",
-                              strokeDasharray: "4 4"
-                            }),
-                            (0, $.jsx)("circle", {
-                              cx: "100",
-                              cy: "100",
-                              r: "54",
-                              fill: "rgba(255, 255, 255, 0.02)",
-                              stroke: "url(#downloadGrad)",
-                              strokeWidth: "3.5",
-                              className: "animate-pulse"
-                            }),
-                            (0, $.jsx)("text", {
-                              x: "100",
-                              y: "100",
-                              fill: "white",
-                              fontSize: "18",
-                              fontWeight: "900",
-                              textAnchor: "middle",
-                              dominantBaseline: "central",
-                              letterSpacing: "2",
-                              children: idleStartText
-                            })
-                          ]
-                        })
-                  ]
-                }),
-                !vt && (0, $.jsx)("span", {
-                  className: "text-[10px] text-white/40 font-bold block mt-3 text-center tracking-wide animate-pulse",
-                  children: idleStartSub
-                })
-              ]
-            }),
-            (0, $.jsx)("div", {
-              className: "w-full grid grid-cols-3 gap-3 flex-shrink-0",
-              children: [
-                {
-                  label: a.speedDownload,
-                  val: Et > 0 ? "".concat(Et) : "\u2014",
-                  unit: "Mbps",
-                  color: "text-emerald-300"
-                },
-                {
-                  label: a.speedPing,
-                  val: _t > 0 ? "".concat(_t) : "\u2014",
-                  unit: "ms",
-                  color: "text-amber-300"
-                },
-                {
-                  label: a.speedUpload,
-                  val: zt > 0 ? "".concat(zt) : "\u2014",
-                  unit: "Mbps",
-                  color: "text-cyan-300"
-                }
-              ].map((e) =>
+                                ],
+                              }),
+                              (0, $.jsx)("span", {
+                                className: "text-[9px] font-black ".concat(
+                                  Yt > 0 ? "text-emerald-300" : "text-white/40",
+                                ),
+                                children: "tr" === t ? "".concat(Yt, " Cihaz | ").concat(hotspotTraffic) : "".concat(Yt, " Clients | ").concat(hotspotTraffic),
+                              }),
+                            ],
+                          }),
+                        ],
+                      }),
+                      (0, $.jsxs)("div", {
+                        className:
+                          "grid grid-cols-3 gap-2 text-[10px] text-cyan-50 font-mono",
+                        children: [
+                          (0, $.jsxs)("div", {
+                            className: "flex flex-col overflow-hidden",
+                            children: [
+                              (0, $.jsx)("span", {
+                                className:
+                                  "text-[7.5px] text-cyan-300/60 font-sans font-bold",
+                                children: l(a.hotspotSsid),
+                              }),
+                              (0, $.jsx)("span", {
+                                className: "truncate font-bold tracking-wide",
+                                children: Vt,
+                              }),
+                            ],
+                          }),
+                          (0, $.jsxs)("div", {
+                            className: "flex flex-col overflow-hidden",
+                            children: [
+                              (0, $.jsx)("span", {
+                                className:
+                                  "text-[7.5px] text-cyan-300/60 font-sans font-bold",
+                                children: l(a.hotspotPass),
+                              }),
+                              (0, $.jsx)("span", {
+                                className: "truncate font-bold tracking-wide",
+                                children: qt,
+                              }),
+                            ],
+                          }),
+                          (0, $.jsxs)("div", {
+                            className: "flex flex-col overflow-hidden",
+                            children: [
+                              (0, $.jsx)("span", {
+                                className:
+                                  "text-[7.5px] text-cyan-300/60 font-sans font-bold",
+                                children: "PROXY IP:PORT",
+                              }),
+                              (0, $.jsxs)("span", {
+                                className: "truncate font-bold tracking-wide",
+                                children: [Zt, ":10808"],
+                              }),
+                            ],
+                          }),
+                        ],
+                      }),
+                    ],
+                  }),
+                !b &&
+                  (0, $.jsxs)("button", {
+                    onClick: () => Ce(!0),
+                    className:
+                      "text-[10px] text-amber-300 font-extrabold tracking-wider hover:underline flex items-center gap-1 animate-pulse drop-shadow-[0_0_5px_rgba(251,191,36,0.5)] flex-shrink-0",
+                    children: [
+                      (0, $.jsx)(S, { size: 12 }),
+                      " ",
+                      l(a.enterUuidWarning),
+                    ],
+                  }),
                 (0, $.jsxs)("div", {
-                  className: "glass-panel rounded-2xl p-3 flex flex-col items-center gap-0.5",
+                  className:
+                    "grid grid-cols-2 gap-2.5 w-full flex-shrink-0",
                   children: [
-                    (0, $.jsx)("span", {
-                      className: "text-[9px] text-white/60 font-black tracking-wider drop-shadow-md",
-                      children: l(e.label)
+                    (0, $.jsx)(ie, {
+                      icon: k,
+                      label: l(a.statIp),
+                      value: at,
+                      accent: "text-cyan-300",
+                      iconColor: "#38bdf8",
                     }),
-                    (0, $.jsx)("span", {
-                      className: "text-lg font-extrabold font-mono drop-shadow-md ".concat(e.color),
-                      children: e.val
+                    (0, $.jsx)(ie, {
+                      icon: A,
+                      label: showMonthly ? l(a.statMonthlyTraffic) : l(a.statTraffic),
+                      value: showMonthly ? (Ze.monthlyUsedFormatted || "0 B") : Ze.usedFormatted,
+                      accent: "text-emerald-300",
+                      iconColor: activeColor,
+                      onClick: handleTrafficToggle,
+                      fade: trafficFade,
                     }),
-                    (0, $.jsx)("span", {
-                      className: "text-[9px] text-white/40",
-                      children: e.unit
-                    })
-                  ]
-                }, e.label)
-              )
-            })
-          ]
-        });
-      };;
+                    (0, $.jsx)(ie, {
+                      icon: I,
+                      label: l(a.statUser),
+                      value: tt && "---" !== tt ? tt : Ze.remark || "---",
+                      accent: "text-purple-300",
+                      iconColor: "#38bdf8",
+                      onClick: pe ? undefined : () => Ce(!0),
+                    }),
+                    (0, $.jsx)(ie, {
+                      icon: z,
+                      label: l(a.statRemaining),
+                      value: Pn,
+                      iconColor: "#38bdf8",
+                      accent:
+                        "active" === Ze.expiryStatus
+                          ? "text-cyan-300"
+                          : "expired" === Ze.expiryStatus
+                            ? "text-red-300"
+                            : "text-amber-300",
+                    }),
+                  ],
+                }),
+                !gt &&
+                  pe &&
+                  (0, $.jsxs)("div", {
+                    className:
+                      "w-full glass-panel rounded-xl p-2 flex items-center justify-between gap-2 border-amber-500/30 bg-amber-500/10 flex-shrink-0",
+                    children: [
+                      (0, $.jsxs)("button", {
+                        onClick: () => {
+                          ce("openBatteryOptimization");
+                        },
+                        className: "flex items-center gap-2 flex-grow text-left active:scale-[0.98] transition-transform",
+                        children: [
+                          (0, $.jsx)(O, { size: 14, className: "text-amber-300 flex-shrink-0" }),
+                          (0, $.jsx)("span", {
+                            className: "text-[10px] text-amber-200 font-bold",
+                            children: a.extrasBatteryDesc,
+                          }),
+                        ],
+                      }),
+                      (0, $.jsx)("button", {
+                        onClick: () => {
+                          localStorage.setItem("battery_warning_dismissed", "true");
+                          yt(!0);
+                        },
+                        className: "text-amber-300/60 hover:text-amber-300 p-1 flex-shrink-0 active:scale-[0.9] transition-transform",
+                        children: (0, $.jsx)(H, { size: 14 }),
+                      }),
+                    ],
+                  }),
+              ],
+            }),
+          ],
+          },
+          "tab-home",
+        );
+      };
     return (0, $.jsxs)($.Fragment, {
       children: [
         (0, $.jsx)("style", {
           children:
-            "\n        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');\n        * { font-family: 'Outfit', sans-serif; box-sizing: border-box; user-select: none; -webkit-user-select: none; }\n        input, textarea { user-select: text; -webkit-user-select: text; }\n        html, body, #root { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; background: #000; }\n        button { background: transparent; border: none; outline: none; padding: 0; margin: 0; cursor: pointer; }\n        .glass-panel {\n          background: rgba(255,255,255,0.03);\n          backdrop-filter: blur(16px);\n          -webkit-backdrop-filter: blur(16px);\n          border: 1px solid rgba(255,255,255,0.1);\n          border-top: 1px solid rgba(255,255,255,0.25);\n          border-left: 1px solid rgba(255,255,255,0.15);\n          box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.15);\n        }\n        .liquid-blob-1 { animation: float-blob 18s ease-in-out infinite alternate; }\n        .liquid-blob-2 { animation: float-blob-reverse 22s ease-in-out infinite alternate; }\n        .liquid-blob-3 { animation: float-blob 15s ease-in-out infinite alternate-reverse; }\n        @keyframes float-blob {\n          0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }\n          33% { transform: translate3d(30px,-50px,0) scale(1.1) rotate(15deg); border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }\n          66% { transform: translate3d(-20px,20px,0) scale(0.9) rotate(-10deg); border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }\n          100% { transform: translate3d(0,0,0) scale(1) rotate(0deg); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }\n        }\n        @keyframes float-blob-reverse {\n          0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); border-radius: 50% 50% 50% 70% / 50% 50% 70% 50%; }\n          50% { transform: translate3d(-40px,40px,0) scale(1.2) rotate(-20deg); border-radius: 80% 30% 50% 50% / 50% 50% 30% 80%; }\n          100% { transform: translate3d(20px,-20px,0) scale(0.8) rotate(10deg); border-radius: 50% 50% 50% 70% / 50% 50% 70% 50%; }\n        }\n        @keyframes ping-slow { 0%,100% { transform: scale(1); opacity: .4; } 50% { transform: scale(1.1); opacity: .1; } }\n        @keyframes ping-slower { 0%,100% { transform: scale(1); opacity: .3; } 50% { transform: scale(1.15); opacity: .03; } }\n        @keyframes slide-down { from { opacity: 0; transform: translate3d(-50%,-20px,0); } to { opacity: 1; transform: translate3d(-50%,0,0); } }\n        @keyframes slide-up { from { opacity: 0; transform: translate3d(0,100%,0); } to { opacity: 1; transform: translate3d(0,0,0); } }\n        @keyframes fade-in { from { opacity: 0; transform: translate3d(0,8px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }\n        @keyframes shimmer { 0% { transform: translate3d(-100%,0,0); } 100% { transform: translate3d(200%,0,0); } }\n        @keyframes modal-in { from { opacity: 0; transform: translate3d(0,-20px,0) scale(0.95); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }\n        ::-webkit-scrollbar { width: 0; }\n      ",
+            "\n        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');\n        * { font-family: 'Outfit', sans-serif; box-sizing: border-box; user-select: none; -webkit-user-select: none; }\n        input, textarea { user-select: text; -webkit-user-select: text; }\n        html, body, #root { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; background: #000; }\n        button { background: transparent; border: none; outline: none; padding: 0; margin: 0; cursor: pointer; }\n        .glass-panel {\n          background: rgba(255,255,255,0.03);\n          backdrop-filter: blur(16px);\n          -webkit-backdrop-filter: blur(16px);\n          border: 1px solid rgba(255,255,255,0.1);\n          border-top: 1px solid rgba(255,255,255,0.25);\n          border-left: 1px solid rgba(255,255,255,0.15);\n          box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.15);\n        }\n        .liquid-blob-1 { animation: float-blob 18s ease-in-out infinite alternate; }\n        .liquid-blob-2 { animation: float-blob-reverse 22s ease-in-out infinite alternate; }\n        .liquid-blob-3 { animation: float-blob 15s ease-in-out infinite alternate-reverse; }\n        @keyframes float-blob {\n          0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }\n          33% { transform: translate3d(30px,-50px,0) scale(1.1) rotate(15deg); border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }\n          66% { transform: translate3d(-20px,20px,0) scale(0.9) rotate(-10deg); border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }\n          100% { transform: translate3d(0,0,0) scale(1) rotate(0deg); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }\n        }\n        @keyframes float-blob-reverse {\n          0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); border-radius: 50% 50% 50% 70% / 50% 50% 70% 50%; }\n          50% { transform: translate3d(-40px,40px,0) scale(1.2) rotate(-20deg); border-radius: 80% 30% 50% 50% / 50% 50% 30% 80%; }\n          100% { transform: translate3d(20px,-20px,0) scale(0.8) rotate(10deg); border-radius: 50% 50% 50% 70% / 50% 50% 70% 50%; }\n        }\n        @keyframes ping-slow { 0%,100% { transform: scale(1); opacity: .4; } 50% { transform: scale(1.1); opacity: .1; } }\n        @keyframes ping-slower { 0%,100% { transform: scale(1); opacity: .3; } 50% { transform: scale(1.15); opacity: .03; } }\n        @keyframes slide-down { from { opacity: 0; transform: translate3d(-50%,-20px,0); } to { opacity: 1; transform: translate3d(-50%,0,0); } }\n        @keyframes slide-up { from { opacity: 0; transform: translate3d(0,100%,0); } to { opacity: 1; transform: translate3d(0,0,0); } }\n        @keyframes fade-in { from { opacity: 0; transform: translate3d(0,8px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }\n        @keyframes shimmer { 0% { transform: translate3d(-100%,0,0); } 100% { transform: translate3d(200%,0,0); } }\n        @keyframes modal-in { from { opacity: 0; transform: translate3d(0,-20px,0) scale(0.95); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }\n        @keyframes orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }\n        ::-webkit-scrollbar { width: 0; }\n      ",
         }),
         (0, $.jsx)("div", {
           className:
@@ -15845,76 +15501,92 @@
                 children: [
                   (0, $.jsx)("div", {
                     className:
-                      "absolute inset-0 bg-gradient-to-br from-[#0c0d14] via-[#11131a] to-black",
+                      "absolute inset-0",
+                    style: {
+                      background: "linear-gradient(180deg, #04080a 0%, #050a0e 55%, #030608 100%)",
+                    },
                   }),
                   (0, $.jsx)("div", {
                     className:
-                      "absolute -top-32 -left-20 w-96 h-96 blur-3xl rounded-full liquid-blob-1 transition-colors duration-1000 ".concat(
-                        pe ? "opacity-30" : "opacity-10",
-                      ),
+                      "absolute -top-28 -right-24 w-96 h-96 blur-3xl rounded-full transition-all duration-1000",
                     style: {
-                      backgroundColor: pe
-                        ? (null === m || void 0 === m ? void 0 : m.color) ||
-                          "#06b6d4"
-                        : "#818cf8",
+                      backgroundColor: (null === m || void 0 === m ? void 0 : m.color) || "#25D366",
+                      opacity: pe ? 0.24 : 0.1,
                       willChange: "transform",
                       transform: "translateZ(0)",
                     },
                   }),
                   (0, $.jsx)("div", {
                     className:
-                      "absolute top-1/3 -right-32 w-80 h-80 blur-3xl rounded-full bg-cyan-600/15 liquid-blob-2",
+                      "absolute top-1/3 -left-32 w-80 h-80 blur-3xl rounded-full transition-all duration-1000",
                     style: {
+                      backgroundColor: (null === m || void 0 === m ? void 0 : m.color) || "#25D366",
+                      opacity: pe ? 0.14 : 0.06,
                       willChange: "transform",
                       transform: "translateZ(0)",
                     },
                   }),
-                  (0, $.jsx)("div", {
-                    className:
-                      "absolute -bottom-40 left-10 w-[28rem] h-[28rem] blur-3xl rounded-full bg-purple-800/20 liquid-blob-3",
-                    style: {
-                      willChange: "transform",
-                      transform: "translateZ(0)",
-                    },
+                  (0, $.jsxs)("svg", {
+                    className: "absolute inset-0 w-full h-full transition-opacity duration-1000",
+                    viewBox: "0 0 390 844",
+                    preserveAspectRatio: "none",
+                    style: { opacity: pe ? 0.45 : 0.2 },
+                    children: [
+                      (0, $.jsx)("defs", {
+                        children: (0, $.jsxs)("linearGradient", {
+                          id: "waveGrad1",
+                          x1: "0%",
+                          y1: "0%",
+                          x2: "100%",
+                          y2: "100%",
+                          children: [
+                            (0, $.jsx)("stop", {
+                              offset: "0%",
+                              stopColor: (null === m || void 0 === m ? void 0 : m.color) || "#25D366",
+                              stopOpacity: "0.7",
+                            }),
+                            (0, $.jsx)("stop", {
+                              offset: "100%",
+                              stopColor: (null === m || void 0 === m ? void 0 : m.color) || "#25D366",
+                              stopOpacity: "0.0",
+                            }),
+                          ],
+                        }),
+                      }),
+                      (0, $.jsx)("path", {
+                        d: "M170,-20 C240,120 380,140 420,270",
+                        fill: "none",
+                        stroke: "url(#waveGrad1)",
+                        strokeWidth: "1.5",
+                      }),
+                      (0, $.jsx)("path", {
+                        d: "M-30,220 C120,260 270,130 430,210",
+                        fill: "none",
+                        stroke: "url(#waveGrad1)",
+                        strokeWidth: "1.2",
+                        opacity: "0.75",
+                      }),
+                      (0, $.jsx)("path", {
+                        d: "M220,560 C350,480 420,420 430,360",
+                        fill: "none",
+                        stroke: "url(#waveGrad1)",
+                        strokeWidth: "1.5",
+                        opacity: "0.85",
+                      }),
+                    ],
                   }),
                 ],
               }),
-              (0, $.jsxs)("div", {
+              (0, $.jsx)("div", {
                 className:
-                  "relative z-20 flex items-center justify-between px-6 pb-5",
+                  "relative z-20 flex items-center justify-center px-6 pb-5",
                 style: {
                   paddingTop:
                     i > 0
                       ? "".concat(i + 12, "px")
                       : "calc(env(safe-area-inset-top) + 12px)",
                 },
-                children: [
-                  (0, $.jsx)("button", {
-                    onClick: () => Pe(!0),
-                    className:
-                      "w-10 h-10 rounded-full overflow-hidden glass-panel flex-shrink-0 flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_4px_15px_rgba(0,0,0,0.3)]",
-                    children:
-                      "tr" === t ? (0, $.jsx)(re, {}) : (0, $.jsx)(ae, {}),
-                  }),
-                  (0, $.jsx)(X, {}),
-                  (0, $.jsx)("button", {
-                    onClick: () => {
-                      pe || Ce(!0);
-                    },
-                    className:
-                      "w-10 h-10 rounded-full glass-panel flex items-center justify-center transition-all duration-300 hover:scale-105 hover:bg-white/10 shadow-[0_4px_15px_rgba(0,0,0,0.3)]",
-                    style: {
-                      borderColor: b ? "rgba(52,211,153,0.5)" : "",
-                      cursor: pe ? "default" : "pointer",
-                    },
-                    children: b
-                      ? (0, $.jsx)(U, {
-                          size: 16,
-                          className: "text-emerald-300",
-                        })
-                      : (0, $.jsx)(I, { size: 16, className: "text-white/70" }),
-                  }),
-                ],
+                children: (0, $.jsx)(X, {}),
               }),
               (0, $.jsx)("div", {
                 className:
@@ -15925,9 +15597,11 @@
                     default:
                       return Ln();
                     case "logs":
-                      return (0, $.jsxs)("div", {
-                        className:
-                          "px-4 pb-4 flex-1 min-h-0 w-full flex flex-col relative z-10",
+                      return (0, $.jsxs)(
+                        "div",
+                        {
+                          className:
+                            "px-4 pb-4 flex-1 min-h-0 w-full flex flex-col relative z-10",
                         children: [
                           (0, $.jsx)("h2", {
                             className:
@@ -15978,9 +15652,7 @@
                             ],
                           }),
                         ],
-                      });
-                    case "speed":
-                      return An();
+                      }, "tab-logs");
                     case "extras":
                       return (() => {
                         const e = [
@@ -16008,12 +15680,6 @@
                             icon: O,
                             label: a.extrasBattery,
                             desc: a.extrasBatteryDesc,
-                          },
-                          {
-                            icon: D,
-                            label: a.extrasReset,
-                            desc: a.extrasResetDesc,
-                            danger: !0,
                           },
                         ];
                         return (0, $.jsxs)("div", {
@@ -16138,9 +15804,15 @@
                                 );
                               }),
                             }),
-                            (0, $.jsxs)("div", {
-                              className:
-                                "mt-5 glass-panel rounded-2xl p-4 flex items-center gap-3 flex-shrink-0",
+                            (0, $.jsx)("div", {
+                              className: "flex-shrink-0",
+                              style: { paddingTop: "12px" },
+                              children: (0, $.jsxs)("button", {
+                                onClick: () => {
+                                  ce("checkUpdatesManually");
+                                },
+                                className:
+                                  "glass-panel rounded-2xl p-4 flex items-center gap-3 w-full text-left hover:bg-white/10 active:scale-[0.98] transition-transform duration-200 cursor-pointer",
                               children: [
                                 (0, $.jsx)(F, {
                                   size: 20,
@@ -16148,23 +15820,25 @@
                                     "text-cyan-300 flex-shrink-0 drop-shadow-md",
                                 }),
                                 (0, $.jsxs)("div", {
+                                  className: "flex-1",
                                   children: [
                                     (0, $.jsx)("p", {
                                       className:
                                         "text-[10px] text-white/80 font-bold tracking-wider drop-shadow-md",
                                       children: l("M-Proxy Client v".concat(ce("getAppVersion") || "1.2.2")),
                                     }),
-                                    (0, $.jsx)("p", {
-                                      className:
-                                        "text-[9px] text-white/50 font-semibold",
-                                      children: a.extrasVersionInfo,
-                                    }),
-                                  ],
-                                }),
-                              ],
+                                      (0, $.jsx)("p", {
+                                        className:
+                                          "text-[9px] text-white/50 font-semibold",
+                                        children: a.extrasVersionInfo,
+                                      }),
+                                    ],
+                                  }),
+                                ],
+                              }),
                             }),
                           ],
-                        });
+                        }, "tab-extras");
                       })();
                   }
                 })(),
@@ -16179,12 +15853,17 @@
                 },
                 children: (0, $.jsxs)("div", {
                   className:
-                    "mx-4 glass-panel rounded-[28px] px-2 py-2 shadow-[0_15px_40px_rgba(0,0,0,0.6)] border-b-0 border-white/30 relative overflow-hidden",
+                    "mx-4 relative overflow-hidden",
+                  style: {
+                    borderRadius: "32px",
+                    padding: "6px 8px",
+                    background: "rgba(11, 16, 22, 0.92)",
+                    backdropFilter: "blur(18px)",
+                    WebkitBackdropFilter: "blur(18px)",
+                    border: "1px solid rgba(255,255,255,0.09)",
+                    boxShadow: "0 15px 40px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.08)",
+                  },
                   children: [
-                    (0, $.jsx)("div", {
-                      className:
-                        "absolute inset-0 bg-gradient-to-t from-white/10 to-transparent pointer-events-none",
-                    }),
                     (0, $.jsx)("div", {
                       className:
                         "relative flex items-center justify-around z-10",
@@ -16192,7 +15871,8 @@
                         let n = e.id,
                           r = e.icon,
                           o = e.label;
-                        const i = ge === n;
+                        const i = ge === n,
+                          navColor = (null === m || void 0 === m ? void 0 : m.color) || "#25D366";
                         return (0, $.jsxs)(
                           "button",
                           {
@@ -16287,18 +15967,31 @@
                                 : ye(n);
                             },
                             className:
-                              "flex flex-col items-center gap-1 px-2 py-2 rounded-[20px] transition-all duration-300 relative group",
+                              "flex flex-col items-center gap-1 transition-all duration-300 relative group",
                             style: i
                               ? {
-                                  background: "rgba(255,255,255,0.1)",
+                                  padding: "8px 18px",
+                                  borderRadius: "24px",
+                                  background:
+                                    "radial-gradient(circle at 50% 45%, " +
+                                    navColor +
+                                    "40, " +
+                                    navColor +
+                                    "14 75%, transparent)",
                                   boxShadow:
-                                    "inset 0 1px 1px rgba(255,255,255,0.2)",
-                                  border: "none",
+                                    "0 0 22px " +
+                                    navColor +
+                                    "40, inset 0 1px 1px " +
+                                    navColor +
+                                    "55",
+                                  border: "1px solid " + navColor + "45",
                                   outline: "none",
                                 }
                               : {
+                                  padding: "8px 18px",
+                                  borderRadius: "24px",
                                   background: "transparent",
-                                  border: "none",
+                                  border: "1px solid transparent",
                                   outline: "none",
                                   boxShadow: "none",
                                 },
@@ -16313,17 +16006,17 @@
                                   className: "drop-shadow-md transition-colors",
                                   style: {
                                     color: i
-                                      ? "#67e8f9"
+                                      ? navColor
                                       : "rgba(255,255,255,0.7)",
                                   },
                                 }),
                               }),
                               (0, $.jsx)("span", {
                                 className:
-                                  "text-[9px] font-black tracking-widest transition-colors duration-300 drop-shadow-md",
+                                  "text-[9px] font-black tracking-widest transition-colors duration-300 drop-shadow-md uppercase",
                                 style: {
                                   color: i
-                                    ? "#67e8f9"
+                                    ? navColor
                                     : "rgba(255,255,255,0.55)",
                                 },
                                 children: l(o),
